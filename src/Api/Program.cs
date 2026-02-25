@@ -45,5 +45,6 @@ app.UseExceptionHandler(exceptionApp =>
 // Endpoints
 app.MapCreateOrder();
 app.MapGetOrder();
+app.MapGetOrderDetails();
 
 app.Run();
