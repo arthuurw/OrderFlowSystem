@@ -1,7 +1,10 @@
 ﻿using Application.Orders.CreateOrder;
 using Application.Orders.GetOrder;
+using Application.Orders.GetOrder.GetOrderDetails;
+using Application.Orders.Queries;
 using Domain.Orders;
 using Infrastructure.Persistence;
+using Infrastructure.Queries;
 using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,6 +16,8 @@ public static class ServiceCollectionExtensions
     {
         services.AddScoped<CreateOrderHandler>();
         services.AddScoped<GetOrderHandler>();
+        services.AddScoped<GetOrderDetailsHandler>();
+        services.AddScoped<IOrderQueries, OrderQueries>();
         return services;
     }
 
