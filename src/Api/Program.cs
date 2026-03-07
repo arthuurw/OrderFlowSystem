@@ -1,5 +1,5 @@
-using Api.Endpoints.Orders;
 using Api.Extensions;
+using Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +13,8 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
+app.UseMiddleware<GlobalExceptionMiddleware>();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -23,28 +25,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseExceptionHandler(exceptionApp =>
-{
-    exceptionApp.Run(async context =>
-    {
-        var error = context.Features
-            .Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>();
-
-        var exception = error?.Error;
-
-        var problem = Results.Problem(
-            title: "Unexpected error",
-            detail: exception?.Message,
-            statusCode: 500
-        );
-
-        await problem.ExecuteAsync(context);
-    });
-});
-
 // Endpoints
-app.MapCreateOrder();
-app.MapGetOrder();
-app.MapGetOrderDetails();
+app.MapEndpoints();
 
 app.Run();

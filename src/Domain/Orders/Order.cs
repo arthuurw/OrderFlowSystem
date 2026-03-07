@@ -1,3 +1,5 @@
+using Domain.Common;
+
 namespace Domain.Orders;
 
 public class Order
@@ -17,14 +19,15 @@ public class Order
     public Order (string CustomerName, decimal TotalAmount)
     {
         if (string.IsNullOrWhiteSpace(CustomerName))
-            throw new ArgumentException("Customer name is required.", nameof(CustomerName));
+            throw new ValidationException("Customer name is required.");
 
-        if (TotalAmount < 0)
-            throw new ArgumentException("Total must be greater than zero.", nameof(TotalAmount));
+        if (TotalAmount <= 0)
+            throw new ValidationException("Total must be greater than zero.");
 
         Id = Guid.NewGuid();
         this.CustomerName = CustomerName;
         this.TotalAmount = TotalAmount;
+        OrderDate = DateTime.UtcNow;
         CreatedAt = DateTime.UtcNow;
     }
 }

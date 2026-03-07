@@ -1,11 +1,9 @@
-﻿using Application.Orders.CreateOrder;
-using Application.Orders.GetOrder;
-using Application.Orders.GetOrder.GetOrderDetails;
-using Application.Orders.Queries;
+﻿using Application.Orders.Create;
+using Application.Orders.Details;
+using Application.Orders.Get;
 using Domain.Orders;
-using Infrastructure.Persistence;
-using Infrastructure.Queries;
-using Infrastructure.Repositories;
+using Infrastructure.Persistence.Context;
+using Infrastructure.Persistence.Orders;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Extensions;
@@ -17,7 +15,6 @@ public static class ServiceCollectionExtensions
         services.AddScoped<CreateOrderHandler>();
         services.AddScoped<GetOrderHandler>();
         services.AddScoped<GetOrderDetailsHandler>();
-        services.AddScoped<IOrderQueries, OrderQueries>();
         return services;
     }
 
@@ -28,7 +25,8 @@ public static class ServiceCollectionExtensions
         services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(connectionString));
         services.AddScoped<IOrderRepository, OrderRepository>();
-        
+        services.AddScoped<IOrderDetailsQueries, OrderQueries>();
+
         return services;
     }
 }
