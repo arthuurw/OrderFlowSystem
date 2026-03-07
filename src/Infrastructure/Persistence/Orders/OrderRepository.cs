@@ -1,8 +1,8 @@
 ﻿using Domain.Orders;
-using Infrastructure.Persistence;
+using Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 
-namespace Infrastructure.Repositories;
+namespace Infrastructure.Persistence.Orders;
 
 public class OrderRepository(AppDbContext context) : IOrderRepository
 {

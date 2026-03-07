@@ -1,4 +1,4 @@
-﻿namespace Application.Orders.Models;
+﻿namespace Application.Orders.Details;
 
 public sealed class OrderDetailsViewModel
 {
